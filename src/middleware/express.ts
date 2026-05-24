@@ -58,7 +58,7 @@ export function expressMiddleware() {
     };
 
     res.on("finish", () => {
-      const latency = Date.now() - startTime;
+      const latency = Math.max(1, Date.now() - startTime);
       const status = res.statusCode;
       
       // Select the matched route template if available to keep route-cardinality low,
